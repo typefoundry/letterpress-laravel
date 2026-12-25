@@ -1,0 +1,89 @@
+{
+    "name": "typefoundry/letterpress-laravel",
+    "description": "Letterpress for Laravel: the Mailables and the notifications whose view is an e-mail of <Button> components are built by it, with a text version",
+    "type": "library",
+    "keywords": [
+        "laravel",
+        "blade",
+        "components",
+        "email",
+        "html-email",
+        "tailwind"
+    ],
+    "license": "MIT",
+    "version": "1.0.0",
+    "require": {
+        "php": "^8.2",
+        "illuminate/contracts": "^11.0 || ^12.0 || ^13.0",
+        "illuminate/mail": "^11.0 || ^12.0 || ^13.0",
+        "illuminate/support": "^11.0 || ^12.0 || ^13.0",
+        "illuminate/view": "^11.0 || ^12.0 || ^13.0",
+        "psr/log": "^1.1 || ^2.0 || ^3.0",
+        "typefoundry/letterpress": "^1.0",
+        "typefoundry/letterpress-blade": "^1.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.75",
+        "orchestra/testbench": "^9.0 || ^10.0 || ^11.0",
+        "phpstan/phpstan": "^2.1",
+        "phpstan/phpstan-phpunit": "^2.0",
+        "phpunit/phpunit": "^11.5 || ^12.1",
+        "symfony/cache": "^6.4 || ^7.0 || ^8.0",
+        "tailwindphp/tailwindphp": "^1.8"
+    },
+    "suggest": {
+        "tailwindphp/tailwindphp": "Tailwind utility classes in the e-mails: \"tailwind\" of config/letterpress.php",
+        "symfony/cache": "The built e-mails in the cache of the application: \"cache\" of config/letterpress.php",
+        "typefoundry/letterpress-laravel-dev": "The preview of the e-mails at /_email, for the development"
+    },
+    "autoload": {
+        "psr-4": {
+            "Typefoundry\\LetterpressLaravel\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Typefoundry\\LetterpressLaravel\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Typefoundry\\LetterpressLaravel\\LetterpressServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "platform": {
+            "php": "8.2.0"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "phpstan": "phpstan analyse --memory-limit=1G",
+        "cs": "php-cs-fixer fix --dry-run --diff",
+        "cs-fix": "php-cs-fixer fix",
+        "check": [
+            "@cs",
+            "@phpstan",
+            "@test"
+        ]
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../letterpress",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "../letterpress-blade",
+            "options": {
+                "symlink": true
+            }
+        }
+    ]
+}
