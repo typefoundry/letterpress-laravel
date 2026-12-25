@@ -3,6 +3,11 @@
 HTML emails of components in Blade: the tags (`<Button>`, `<Section>`), their look in your CSS, the tables and inline
 styles Outlook and Gmail need. For Laravel 11, 12 and 13, in production too.
 
+**[See 34 emails with their code](https://typefoundry.github.io/letterpress-preview/)** (the tab JSX Blade) ·
+[Documentation](https://typefoundry.github.io/letterpress-blade-docs/)
+
+[![A demo email beside its Twig code](https://typefoundry.github.io/letterpress-preview/screenshot.png)](https://typefoundry.github.io/letterpress-preview/)
+
 > [!WARNING]
 > **An independent open source package. Not affiliated with or endorsed by Laravel.**
 
