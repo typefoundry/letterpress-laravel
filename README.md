@@ -4,8 +4,7 @@ HTML emails of components in Blade: the tags (`<Button>`, `<Section>`), their lo
 styles Outlook and Gmail need. For Laravel 11, 12 and 13, in production too.
 
 > [!WARNING]
-> **An independent open source package. Not affiliated with or endorsed by Laravel.** It is not published on Packagist:
-> install it from a local path repository.
+> **An independent open source package. Not affiliated with or endorsed by Laravel.**
 
 ```bash
 composer require typefoundry/letterpress-laravel
@@ -31,4 +30,4 @@ return new Content(view: 'emails.welcome', with: ['name' => 'Ann', 'url' => $url
 That is all: a view that starts with `<Html>`, or with your component that does, is built by Letterpress when it is
 mailed, and gets a text version. The other mails are left as they are.
 
-The documentation: [letterpress-blade-docs](../letterpress-blade-docs). [Changelog](CHANGELOG.md).
+The documentation: [letterpress-blade-docs](https://typefoundry.github.io/letterpress-blade-docs/). [Changelog](CHANGELOG.md).
