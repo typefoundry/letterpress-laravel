@@ -41,7 +41,7 @@ final class LetterpressServiceProviderTest extends TestCase
 
         $message = $this->sent();
         self::assertStringContainsString('<!DOCTYPE html PUBLIC', (string) $message->getHtmlBody());
-        self::assertStringContainsString('letter-spacing: 1px', (string) $message->getHtmlBody());
+        self::assertStringContainsString('letter-spacing:1px', (string) $message->getHtmlBody());
         self::assertStringContainsString('<title>Order</title>', (string) $message->getHtmlBody());
         self::assertStringContainsString('Thank you, Ann!', (string) $message->getTextBody());
         self::assertStringContainsString('https://example.com/orders', (string) $message->getTextBody());
@@ -108,13 +108,13 @@ final class LetterpressServiceProviderTest extends TestCase
         });
 
         self::assertStringContainsString('<title>Order</title>', (string) $this->sent()->getHtmlBody());
-        self::assertStringContainsString('letter-spacing: 1px', (string) $this->sent()->getHtmlBody());
+        self::assertStringContainsString('letter-spacing:1px', (string) $this->sent()->getHtmlBody());
         self::assertStringContainsString('Thank you, Ann!', (string) $this->sent()->getTextBody());
     }
 
     public function testAMailableIsPreviewedInTheBrowser(): void
     {
-        self::assertStringContainsString('letter-spacing: 1px', $this->mailable(new Content(view: 'emails.order', with: $this->data()))->render());
+        self::assertStringContainsString('letter-spacing:1px', $this->mailable(new Content(view: 'emails.order', with: $this->data()))->render());
     }
 
     public function testTheRendererIsAServiceWithTheDirectivesOfTheApplication(): void
@@ -150,14 +150,14 @@ final class LetterpressServiceProviderTest extends TestCase
 
         $html = $renderer->renderString(\sprintf($email, ''))->html;
         self::assertStringContainsString('#112233', $html);
-        self::assertStringContainsString('padding: 33px', $html);
-        self::assertStringContainsString('width: 100%', $html);
+        self::assertStringContainsString('padding:33px', $html);
+        self::assertStringContainsString('width:100%', $html);
 
         // Its own color, the class of the theme it imports
         $html = $renderer->renderString(\sprintf($email, ' theme="promo"'))->html;
         self::assertStringContainsString('#445566', $html);
         self::assertStringNotContainsString('#112233', $html);
-        self::assertStringContainsString('padding: 33px', $html);
+        self::assertStringContainsString('padding:33px', $html);
     }
 
     public function testTheViewsOfAPackage(): void
@@ -178,7 +178,7 @@ final class LetterpressServiceProviderTest extends TestCase
         $source = '<Html syntax="simple"><Body><Container><Text class="text-[#ea580c]">[[Name]]</Text></Container></Body></Html>';
         $first = $renderer->renderString($source);
         $second = $renderer->renderString($source);
-        self::assertStringContainsString('color: #ea580c', $first->html);
+        self::assertStringContainsString('color:#ea580c', $first->html);
         self::assertStringContainsString('{{Name}}', $first->html);
         self::assertSame($first->html, $second->html);
         self::assertArrayHasKey(RenderProfile::STEP_CACHE, $second->profile->steps ?? []);
