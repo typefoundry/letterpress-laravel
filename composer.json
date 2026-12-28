@@ -76,7 +76,7 @@
             "options": {
                 "symlink": true,
                 "versions": {
-                    "typefoundry/letterpress": "1.2.5"
+                    "typefoundry/letterpress": "1.2.6"
                 }
             }
         },
@@ -86,7 +86,7 @@
             "options": {
                 "symlink": true,
                 "versions": {
-                    "typefoundry/letterpress-blade": "1.2.5"
+                    "typefoundry/letterpress-blade": "1.2.6"
                 }
             }
         }
